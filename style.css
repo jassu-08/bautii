@@ -139,3 +139,24 @@ button:hover {
     from { background-position: 0 0, 0 0; }
     to { background-position: 150px 150px, -150px 100px; }
 }
+
+.hidden {
+    display: none;
+}
+
+.next-screen {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 30px;
+    opacity: 0;
+}
+
+.next-screen.show {
+    display: block;
+    animation: appear 1s forwards;
+}
+
+.intro {
+    transition: opacity 0.5s ease;
+}
