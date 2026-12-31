@@ -1,26 +1,17 @@
 
 const startButton = document.getElementById("startButton");
-
-const heading = document.querySelector("h1");
-const subtitle = document.querySelector(".subtitle");
-const systemText = document.querySelector(".system-text");
-const bottomText = document.querySelector(".bottom-text");
+const intro = document.querySelector(".intro");
+const nextScreen = document.getElementById("nextScreen");
 
 startButton.addEventListener("click", () => {
 
-    systemText.textContent = "CONNECTION ESTABLISHED...";
+    intro.style.opacity = "0";
 
-    heading.textContent = "WELCOME, PLAYER.";
-
-    subtitle.textContent =
-        "Niko has something special waiting for you.";
-
-    startButton.textContent = "CONTINUE →";
-
-    bottomText.textContent = "NEW YEAR PROTOCOL ACTIVATED";
-
-    startButton.disabled = true;
-
-    document.body.style.transition = "background 1s ease";
+    setTimeout(() => {
+        intro.style.display = "none";
+        nextScreen.classList.remove("hidden");
+        nextScreen.classList.add("show");
+    }, 500);
 
 });
+
