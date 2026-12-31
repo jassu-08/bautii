@@ -1,1 +1,141 @@
-.
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101a29;
+    color: #f5e9c9;
+    font-family: 'VT323', monospace;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#game {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 40%, #263b50 0%, #152438 45%, #080f1b 100%);
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(#fff1bc 1px, transparent 1px),
+        radial-gradient(#b7c9dc 1px, transparent 1px);
+    background-size: 73px 73px, 113px 113px;
+    opacity: 0.35;
+    animation: starMove 35s linear infinite;
+}
+
+.intro {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px;
+    animation: appear 1.5s ease;
+}
+
+.system-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #d6c58c;
+    letter-spacing: 2px;
+    margin-bottom: 65px;
+}
+
+.niko-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 35px;
+    display: grid;
+    place-items: center;
+}
+
+.niko-glow {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: #f5d77a;
+    filter: blur(65px);
+    opacity: 0.65;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+.niko-placeholder {
+    position: relative;
+    font-size: 85px;
+    color: #ffdc78;
+    text-shadow: 0 0 25px #f6c75b;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 3vw, 28px);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    color: #fff0c8;
+    text-shadow: 0 0 15px #d5a94c;
+}
+
+.subtitle {
+    font-size: 25px;
+    color: #b9c9d9;
+    margin-bottom: 38px;
+}
+
+button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 18px 25px;
+    color: #182435;
+    background: #f3d98e;
+    border: 2px solid #fff1bd;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 0 20px #eacb7555;
+}
+
+button:hover {
+    background: #fff1bd;
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #f3d98e;
+}
+
+.bottom-text {
+    margin-top: 30px;
+    font-size: 17px;
+    color: #8097ad;
+    letter-spacing: 3px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes glow {
+    from { opacity: 0.3; }
+    to { opacity: 0.8; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes starMove {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 150px 150px, -150px 100px; }
+}
